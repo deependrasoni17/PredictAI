@@ -1,0 +1,20 @@
+{
+    "subset": "FD001",
+    "experiment": "A6_lambda030",
+    "seeds": [
+        42,
+        123,
+        2026
+    ],
+    "folds": 3,
+    "epochs": 10,
+    "batch_size": 128,
+    "learning_rate": 0.001,
+    "classification_weight": 0.3,
+    "rul_cap": 125,
+    "scaling": "fold_specific",
+    "group": "engine_id",
+    "scheduler": null,
+    "early_stopping": false,
+    "training_time_seconds": 148.5191133208573
+}

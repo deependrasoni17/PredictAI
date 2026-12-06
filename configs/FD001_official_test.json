@@ -1,0 +1,194 @@
+{
+    "subset": "FD001",
+    "primary_regression_model": "PredictAI-Net_A6_Ensemble",
+    "classical_ml_model": "LightGBM_Cap125_F2",
+    "dl_comparators": [
+        "ANN",
+        "CNN1D",
+        "LSTM",
+        "GRU",
+        "CNNLSTM",
+        "Transformer"
+    ],
+    "ensemble_seeds": [
+        42,
+        123,
+        2026
+    ],
+    "ensemble_weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+    ],
+    "rul_training_cap": 125,
+    "evaluation_target": "raw_RUL",
+    "primary_evaluation": "last_observation_per_test_engine",
+    "calibrator": "Platt",
+    "interval_method": "Adaptive",
+    "interval_levels": [
+        0.8,
+        0.9,
+        0.95
+    ],
+    "anomaly_detector": "IsolationForest",
+    "maintenance": {
+        "subset": "FD001",
+        "model": "PredictAI-Net A6 Ensemble",
+        "costs_are_hypothetical": true,
+        "selection_data": "grouped_training_oof",
+        "selection_objective": "minimum_mean_cost_base_scenario",
+        "selected_policy": "Hybrid_Uncertainty_K3",
+        "selected_policy_parameters": {
+            "type": "hybrid_interval",
+            "threshold": 0.5,
+            "lower_threshold": 10,
+            "persistence": 3
+        },
+        "primary_calibrator": "Platt",
+        "interval_method": "Adaptive",
+        "interval_coverage": 0.9,
+        "anomaly_detector": "IsolationForest",
+        "anomaly_used_for_decision": false,
+        "policies": {
+            "Run_To_Failure": {
+                "type": "none"
+            },
+            "Fixed_Age_150": {
+                "type": "age",
+                "age": 150
+            },
+            "Standard_K1": {
+                "type": "score",
+                "threshold": 0.5,
+                "persistence": 1
+            },
+            "Standard_K3": {
+                "type": "score",
+                "threshold": 0.5,
+                "persistence": 3
+            },
+            "Standard_K5": {
+                "type": "score",
+                "threshold": 0.5,
+                "persistence": 5
+            },
+            "High_Sensitivity_K1": {
+                "type": "score",
+                "threshold": 0.1414034,
+                "persistence": 1
+            },
+            "High_Sensitivity_K3": {
+                "type": "score",
+                "threshold": 0.1414034,
+                "persistence": 3
+            },
+            "High_Sensitivity_K5": {
+                "type": "score",
+                "threshold": 0.1414034,
+                "persistence": 5
+            },
+            "RUL_K3": {
+                "type": "rul",
+                "rul_threshold": 20,
+                "persistence": 3
+            },
+            "Uncertainty_K3": {
+                "type": "interval",
+                "lower_threshold": 10,
+                "persistence": 3
+            },
+            "Hybrid_RUL_K3": {
+                "type": "hybrid_rul",
+                "threshold": 0.1414034,
+                "rul_threshold": 30,
+                "persistence": 3
+            },
+            "Hybrid_Uncertainty_K3": {
+                "type": "hybrid_interval",
+                "threshold": 0.5,
+                "lower_threshold": 10,
+                "persistence": 3
+            }
+        },
+        "scenarios": {
+            "Base": {
+                "planned_cost": 1000,
+                "failure_cost": 10000,
+                "unused_life_cost": 50,
+                "preparation_cycles": 5
+            },
+            "High_Failure_Cost": {
+                "planned_cost": 1000,
+                "failure_cost": 25000,
+                "unused_life_cost": 50,
+                "preparation_cycles": 5
+            },
+            "High_Unused_Life_Cost": {
+                "planned_cost": 1000,
+                "failure_cost": 10000,
+                "unused_life_cost": 200,
+                "preparation_cycles": 5
+            },
+            "Long_Preparation": {
+                "planned_cost": 1000,
+                "failure_cost": 10000,
+                "unused_life_cost": 50,
+                "preparation_cycles": 10
+            }
+        }
+    },
+    "calibration": {
+        "subset": "FD001",
+        "experiment": "A6_lambda030",
+        "fit_data": "grouped_training_oof",
+        "primary_calibrator": "Platt",
+        "threshold_input": "raw_ensemble_score",
+        "thresholds": {
+            "Default": 0.5,
+            "Maximum_F2": 0.4786661,
+            "High_Recall": 0.1414034
+        },
+        "target_recall": 0.99,
+        "ece_bins": 10,
+        "epsilon": 1e-06
+    },
+    "intervals": {
+        "subset": "FD001",
+        "experiment": "A6_lambda030",
+        "fit_data": "grouped_oof_multi_endpoints",
+        "coverage_levels": [
+            0.8,
+            0.9,
+            0.95
+        ],
+        "group_boundaries": [
+            30,
+            70
+        ],
+        "min_samples": 30,
+        "min_engines": 15,
+        "global": {
+            "80": 24.802679999999995,
+            "90": 36.90912,
+            "95": 50.50883
+        },
+        "adaptive": {
+            "80": {
+                "Low": 6.034310000000001,
+                "Medium": 18.264645,
+                "High": 32.94654
+            },
+            "90": {
+                "Low": 6.9722979999999986,
+                "Medium": 21.505062000000002,
+                "High": 48.71414
+            },
+            "95": {
+                "Low": 8.264503000000001,
+                "Medium": 31.27879,
+                "High": 65.0723
+            }
+        }
+    },
+    "test_used_for_model_selection": false
+}

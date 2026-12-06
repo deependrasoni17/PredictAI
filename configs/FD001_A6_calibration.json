@@ -1,0 +1,15 @@
+{
+    "subset": "FD001",
+    "experiment": "A6_lambda030",
+    "fit_data": "grouped_training_oof",
+    "primary_calibrator": "Platt",
+    "threshold_input": "raw_ensemble_score",
+    "thresholds": {
+        "Default": 0.5,
+        "Maximum_F2": 0.4786661,
+        "High_Recall": 0.1414034
+    },
+    "target_recall": 0.99,
+    "ece_bins": 10,
+    "epsilon": 1e-06
+}

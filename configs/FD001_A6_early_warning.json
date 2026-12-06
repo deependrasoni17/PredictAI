@@ -1,0 +1,19 @@
+{
+    "subset": "FD001",
+    "model": "PredictAI-Net A6 Ensemble",
+    "failure_horizon": 20,
+    "minimum_useful_lead": 5,
+    "threshold_input": "raw_ensemble_score",
+    "thresholds": {
+        "Standard": 0.5,
+        "High_Sensitivity": 0.1414034
+    },
+    "persistence_values": [
+        1,
+        3,
+        5
+    ],
+    "warning_confirmation": "causal_consecutive_cycles",
+    "failure_cycle_excluded": true,
+    "selected_policy": null
+}

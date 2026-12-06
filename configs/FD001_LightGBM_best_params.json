@@ -1,0 +1,17 @@
+{
+    "model": "LightGBM",
+    "target": "RUL",
+    "features": 138,
+    "best_cv_rmse": 29.305267297108227,
+    "best_params": {
+        "n_estimators": 250,
+        "max_depth": 6,
+        "learning_rate": 0.0460197465340883,
+        "subsample": 0.6763362372734013,
+        "colsample_bytree": 0.6619905689440699,
+        "reg_alpha": 0.0006275607275964017,
+        "reg_lambda": 0.007502580660334841,
+        "num_leaves": 45,
+        "min_child_samples": 27
+    }
+}

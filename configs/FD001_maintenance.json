@@ -1,0 +1,106 @@
+{
+    "subset": "FD001",
+    "model": "PredictAI-Net A6 Ensemble",
+    "costs_are_hypothetical": true,
+    "selection_data": "grouped_training_oof",
+    "selection_objective": "minimum_mean_cost_base_scenario",
+    "selected_policy": "Hybrid_Uncertainty_K3",
+    "selected_policy_parameters": {
+        "type": "hybrid_interval",
+        "threshold": 0.5,
+        "lower_threshold": 10,
+        "persistence": 3
+    },
+    "primary_calibrator": "Platt",
+    "interval_method": "Adaptive",
+    "interval_coverage": 0.9,
+    "anomaly_detector": "IsolationForest",
+    "anomaly_used_for_decision": false,
+    "policies": {
+        "Run_To_Failure": {
+            "type": "none"
+        },
+        "Fixed_Age_150": {
+            "type": "age",
+            "age": 150
+        },
+        "Standard_K1": {
+            "type": "score",
+            "threshold": 0.5,
+            "persistence": 1
+        },
+        "Standard_K3": {
+            "type": "score",
+            "threshold": 0.5,
+            "persistence": 3
+        },
+        "Standard_K5": {
+            "type": "score",
+            "threshold": 0.5,
+            "persistence": 5
+        },
+        "High_Sensitivity_K1": {
+            "type": "score",
+            "threshold": 0.1414034,
+            "persistence": 1
+        },
+        "High_Sensitivity_K3": {
+            "type": "score",
+            "threshold": 0.1414034,
+            "persistence": 3
+        },
+        "High_Sensitivity_K5": {
+            "type": "score",
+            "threshold": 0.1414034,
+            "persistence": 5
+        },
+        "RUL_K3": {
+            "type": "rul",
+            "rul_threshold": 20,
+            "persistence": 3
+        },
+        "Uncertainty_K3": {
+            "type": "interval",
+            "lower_threshold": 10,
+            "persistence": 3
+        },
+        "Hybrid_RUL_K3": {
+            "type": "hybrid_rul",
+            "threshold": 0.1414034,
+            "rul_threshold": 30,
+            "persistence": 3
+        },
+        "Hybrid_Uncertainty_K3": {
+            "type": "hybrid_interval",
+            "threshold": 0.5,
+            "lower_threshold": 10,
+            "persistence": 3
+        }
+    },
+    "scenarios": {
+        "Base": {
+            "planned_cost": 1000,
+            "failure_cost": 10000,
+            "unused_life_cost": 50,
+            "preparation_cycles": 5
+        },
+        "High_Failure_Cost": {
+            "planned_cost": 1000,
+            "failure_cost": 25000,
+            "unused_life_cost": 50,
+            "preparation_cycles": 5
+        },
+        "High_Unused_Life_Cost": {
+            "planned_cost": 1000,
+            "failure_cost": 10000,
+            "unused_life_cost": 200,
+            "preparation_cycles": 5
+        },
+        "Long_Preparation": {
+            "planned_cost": 1000,
+            "failure_cost": 10000,
+            "unused_life_cost": 50,
+            "preparation_cycles": 10
+        }
+    }
+}

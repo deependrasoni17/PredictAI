@@ -1,0 +1,5 @@
+Split,Scenario,Policy,Engines,Prevented_Failures,Unplanned_Failures,Prevention_Rate,Mean_Warning_Lead,Mean_Unused_Life,Total_Planned_Cost,Total_Failure_Cost,Total_Unused_Life_Cost,Total_Cost,Mean_Cost,Savings_Percent
+OOF,Base,Hybrid_Uncertainty_K3,80,80,0,1.0,14.575,9.575,80000,0,38300,118300,1478.75,85.2125
+OOF,High_Failure_Cost,Hybrid_Uncertainty_K3,80,80,0,1.0,14.575,9.575,80000,0,38300,118300,1478.75,94.085
+OOF,Long_Preparation,RUL_K3,80,78,2,0.975,16.925,7.153846153846154,78000,20000,27900,125900,1573.75,84.2625
+OOF,High_Unused_Life_Cost,Hybrid_Uncertainty_K3,80,80,0,1.0,14.575,9.575,80000,0,153200,233200,2915.0,70.85

@@ -1,0 +1,17 @@
+{
+    "model": "XGBoost",
+    "target": "RUL",
+    "features": 138,
+    "best_cv_rmse": 29.62497675983083,
+    "best_params": {
+        "n_estimators": 450,
+        "max_depth": 6,
+        "learning_rate": 0.04749239763680407,
+        "subsample": 0.8186841117373118,
+        "colsample_bytree": 0.5924272277627636,
+        "reg_alpha": 7.045683638454494,
+        "reg_lambda": 2.1570962503558295,
+        "min_child_weight": 15,
+        "gamma": 4.474136752138244
+    }
+}

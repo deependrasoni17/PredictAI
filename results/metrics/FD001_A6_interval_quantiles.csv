@@ -1,0 +1,13 @@
+Coverage,Method,Group,Samples,Engines,Residual_Quantile,Fallback
+0.8,Global,All,240,80,24.802679999999995,False
+0.8,Adaptive,Low,68,68,6.034310000000001,False
+0.8,Adaptive,Medium,38,37,18.264645,False
+0.8,Adaptive,High,134,80,32.94654,False
+0.9,Global,All,240,80,36.90912,False
+0.9,Adaptive,Low,68,68,6.9722979999999986,False
+0.9,Adaptive,Medium,38,37,21.505062000000002,False
+0.9,Adaptive,High,134,80,48.71414,False
+0.95,Global,All,240,80,50.50883,False
+0.95,Adaptive,Low,68,68,8.264503000000001,False
+0.95,Adaptive,Medium,38,37,31.27879,False
+0.95,Adaptive,High,134,80,65.0723,False

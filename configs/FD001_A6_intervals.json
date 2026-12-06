@@ -1,0 +1,38 @@
+{
+    "subset": "FD001",
+    "experiment": "A6_lambda030",
+    "fit_data": "grouped_oof_multi_endpoints",
+    "coverage_levels": [
+        0.8,
+        0.9,
+        0.95
+    ],
+    "group_boundaries": [
+        30,
+        70
+    ],
+    "min_samples": 30,
+    "min_engines": 15,
+    "global": {
+        "80": 24.802679999999995,
+        "90": 36.90912,
+        "95": 50.50883
+    },
+    "adaptive": {
+        "80": {
+            "Low": 6.034310000000001,
+            "Medium": 18.264645,
+            "High": 32.94654
+        },
+        "90": {
+            "Low": 6.9722979999999986,
+            "Medium": 21.505062000000002,
+            "High": 48.71414
+        },
+        "95": {
+            "Low": 8.264503000000001,
+            "Medium": 31.27879,
+            "High": 65.0723
+        }
+    }
+}

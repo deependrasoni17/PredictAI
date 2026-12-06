@@ -1,0 +1,65 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Credentials and secrets
+.env
+.env.*
+*.pem
+*.key
+.streamlit/secrets.toml
+
+# Dataset and generated sequences
+/data/
+
+# Model artifacts: retain selected models only
+/models/*
+
+!/models/deep_learning/
+/models/deep_learning/*
+!/models/deep_learning/FD001_sequence_scaler.joblib
+!/models/deep_learning/FD001_*_best.pt
+
+!/models/deep_learning/ablation/
+/models/deep_learning/ablation/*
+!/models/deep_learning/ablation/FD001_A6_lambda030_seed*_best.pt
+
+!/models/ablation/
+/models/ablation/*
+!/models/ablation/FD001_LightGBM_Cap125_F2_rolling.joblib
+
+!/models/calibration/
+/models/calibration/*
+!/models/calibration/FD001_A6_calibration.joblib
+
+!/models/anomaly_detection/
+/models/anomaly_detection/*
+!/models/anomaly_detection/FD001_anomaly_detectors.joblib
+!/models/anomaly_detection/FD001_autoencoder.pt
+
+# Intermediate experimental artifacts
+/results/metrics/*.npz
+/results/metrics/*.db
+/results/metrics/*_predictions.csv
+/results/metrics/FD001_A6_oof_fold*.csv
+
+# Retain official predictions for dashboard
+!/results/metrics/FD001_official_test_predictions.csv
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak

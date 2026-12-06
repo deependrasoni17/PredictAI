@@ -1,0 +1,19 @@
+{
+    "subset": "FD001",
+    "experiment": "A6_lambda030",
+    "seeds": [
+        42,
+        123,
+        2026
+    ],
+    "aggregation": "arithmetic_mean",
+    "rul_aggregation": "mean_of_nonnegative_predictions",
+    "disagreement": "sample_standard_deviation",
+    "threshold": 0.5,
+    "probability_calibrated": false,
+    "checkpoints": [
+        "models/deep_learning/ablation/FD001_A6_lambda030_seed42_best.pt",
+        "models/deep_learning/ablation/FD001_A6_lambda030_seed123_best.pt",
+        "models/deep_learning/ablation/FD001_A6_lambda030_seed2026_best.pt"
+    ]
+}
